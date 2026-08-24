@@ -1,119 +1,1753 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Smart Agriculture AI</title>
+    <title>AgriMind AI | Smart Agriculture</title>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
 
-<div class="container">
+<div class="app-shell">
 
-<h1 class="title">🌿 Smart Agriculture AI</h1>
-<p class="subtitle">AI Powered Plant Disease Detection & Smart Farming Assistant</p>
+    <!-- ================================================= -->
+    <!-- SIDEBAR -->
+    <!-- ================================================= -->
 
-<form method="POST" enctype="multipart/form-data">
+    <aside class="sidebar">
 
-<div class="upload-box">
-<h2>📷 Upload Plant Leaf Image</h2>
-<p>Select an image for disease detection</p>
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
 
-<input type="file"
-name="image"
-accept="image/*"
-onchange="previewImage(event)"
-required>
+            <div>
+                <h1>AgriMind</h1>
+                <span>AI Agriculture</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#detection" class="nav-item">
+                <span>◉</span>
+                Disease Detection
+            </a>
+
+            <a href="#camera" class="nav-item">
+                <span>◌</span>
+                Live Camera
+            </a>
+
+            <a href="#assistant" class="nav-item">
+                <span>✦</span>
+                AI Assistant
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="mini-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>AI System Online</strong>
+                    <small>Ready to assist</small>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                Smart farming • Powered by AI
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================================================= -->
+    <!-- MAIN -->
+    <!-- ================================================= -->
+
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">SMART AGRICULTURE PLATFORM</p>
+
+                <h2>
+                    Good day, <span>Farmer.</span> 👋
+                </h2>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="online-pill">
+                    <span></span>
+                    AI Online
+                </div>
+
+                <button class="icon-button"
+                        onclick="scrollToAssistant()"
+                        title="Open AI Assistant">
+                    ✦
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================================================= -->
+        <!-- HERO -->
+        <!-- ================================================= -->
+
+        <section class="hero-card">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <span>✦</span>
+                    INTELLIGENT FARMING
+                </div>
+
+                <h1>
+                    Grow smarter.<br>
+                    <span>Farm better.</span>
+                </h1>
+
+                <p>
+                    Detect plant diseases, monitor your crops through
+                    live camera analysis, and talk naturally with your
+                    personal agriculture AI.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#detection"
+                       class="primary-button">
+                        Analyze a Plant
+                        <span>→</span>
+                    </a>
+
+                    <button onclick="scrollToAssistant()"
+                            class="glass-button">
+                        Ask AI
+                        <span>✦</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+
+                <div class="plant-illustration">
+                    🌿
+                </div>
+
+                <div class="floating-card floating-card-one">
+                    <span>🧠</span>
+                    <div>
+                        <strong>AI Vision</strong>
+                        <small>Plant analysis</small>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-card-two">
+                    <span>✓</span>
+                    <div>
+                        <strong>Smart Care</strong>
+                        <small>Personalized advice</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- QUICK STATS -->
+        <!-- ================================================= -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">◉</div>
+
+                <div>
+                    <span>AI Vision</span>
+                    <strong>Active</strong>
+                </div>
+
+                <div class="stat-arrow">↗</div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">◌</div>
+
+                <div>
+                    <span>Live Camera</span>
+                    <strong>Ready</strong>
+                </div>
+
+                <div class="stat-arrow">↗</div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">✦</div>
+
+                <div>
+                    <span>AI Assistant</span>
+                    <strong>Online</strong>
+                </div>
+
+                <div class="stat-arrow">↗</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- DETECTION SECTION -->
+        <!-- ================================================= -->
+
+        <section class="content-grid" id="detection">
+
+            <div class="panel upload-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-tag">01 · AI VISION</span>
+
+                        <h3>
+                            Plant Disease Detection
+                        </h3>
+
+                        <p>
+                            Upload a leaf image and let AgriMind
+                            analyze your plant.
+                        </p>
+                    </div>
+
+                    <div class="heading-icon">
+                        ◉
+                    </div>
+
+                </div>
+
+
+                <form method="POST"
+                      enctype="multipart/form-data"
+                      id="uploadForm">
+
+                    <label class="drop-zone"
+                           for="imageInput">
+
+                        <input type="file"
+                               name="image"
+                               id="imageInput"
+                               accept="image/*"
+                               onchange="previewImage(event)"
+                               required>
+
+                        <div class="upload-icon">
+                            ↑
+                        </div>
+
+                        <strong>
+                            Drop your plant image here
+                        </strong>
+
+                        <span>
+                            or click to browse
+                        </span>
+
+                        <small>
+                            JPG, PNG or WEBP
+                        </small>
+
+                    </label>
+
+
+                    <div class="preview-wrapper"
+                         id="previewWrapper">
+
+                        <img id="previewImage"
+                             alt="Plant preview">
+
+                        <button type="button"
+                                onclick="removePreview(event)"
+                                class="remove-preview">
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="analyze-button">
+
+                        <span>Analyze Plant</span>
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- DETECTION RESULT -->
+
+            <div class="panel result-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-tag">02 · ANALYSIS</span>
+
+                        <h3>
+                            Latest Result
+                        </h3>
+                    </div>
+
+                    <div class="live-indicator">
+                        <span></span>
+                        Live
+                    </div>
+
+                </div>
+
+
+                {% if result %}
+
+                <div class="result-content">
+
+                    <div class="result-main">
+
+                        <div class="result-check">
+                            ✓
+                        </div>
+
+                        <div>
+                            <span class="result-label">
+                                DETECTED CONDITION
+                            </span>
+
+                            <h4>
+                                {{ result }}
+                            </h4>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metrics">
+
+                        <div class="metric">
+
+                            <span>Confidence</span>
+
+                            <strong>
+                                {{ confidence }}%
+                            </strong>
+
+                            <div class="progress">
+                                <i style="width: {{ confidence }}%"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div class="metric">
+
+                            <span>Soil Moisture</span>
+
+                            <strong>
+                                {{ soil_moisture }}%
+                            </strong>
+
+                            <div class="progress blue-progress">
+                                <i style="width: {{ soil_moisture }}%"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+                            🧪
+                        </div>
+
+                        <div>
+                            <span>RECOMMENDED TREATMENT</span>
+
+                            <p>
+                                {{ pesticide or "No recommendation available." }}
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="remedy-box">
+
+                        <div class="remedy-title">
+                            🌿 Home Care
+                        </div>
+
+                        <strong>
+                            {{ remedy_name or "General plant care" }}
+                        </strong>
+
+                        <p>
+                            {{ remedy_process or "Ask the AI assistant for more information." }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-result">
+
+                    <div class="empty-icon">
+                        ✧
+                    </div>
+
+                    <h4>
+                        No analysis yet
+                    </h4>
+
+                    <p>
+                        Upload a plant image to see your
+                        AI-powered analysis here.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- CAMERA -->
+        <!-- ================================================= -->
+
+        <section class="camera-section" id="camera">
+
+            <div class="camera-heading">
+
+                <div>
+
+                    <span class="section-tag">
+                        03 · COMPUTER VISION
+                    </span>
+
+                    <h3>
+                        Live Plant Scanner
+                    </h3>
+
+                    <p>
+                        Point your camera at a plant and let AI
+                        continuously analyze what it sees.
+                    </p>
+
+                </div>
+
+                <div class="camera-live">
+                    <span></span>
+                    LIVE SCANNER
+                </div>
+
+            </div>
+
+
+            <div class="camera-layout">
+
+                <div class="camera-view">
+
+                    <video id="cameraVideo"
+                           autoplay
+                           playsinline
+                           muted>
+                    </video>
+
+                    <div class="camera-overlay">
+
+                        <div class="scan-corner top-left"></div>
+                        <div class="scan-corner top-right"></div>
+                        <div class="scan-corner bottom-left"></div>
+                        <div class="scan-corner bottom-right"></div>
+
+                        <div class="scan-line"></div>
+
+                        <div class="camera-message">
+                            Point camera at a leaf
+                        </div>
+
+                    </div>
+
+                    <div class="camera-top-label">
+                        <span></span>
+                        AI VISION
+                    </div>
+
+                </div>
+
+
+                <div class="camera-side">
+
+                    <div class="camera-status-card">
+
+                        <div class="camera-status-header">
+
+                            <span class="status-dot"></span>
+
+                            <strong>
+                                Scanner ready
+                            </strong>
+
+                        </div>
+
+                        <p id="cameraStatus">
+                            Start the camera to begin
+                            real-time plant analysis.
+                        </p>
+
+                    </div>
+
+
+                    <button onclick="startCamera()"
+                            class="camera-button start">
+
+                        <span>▶</span>
+                        Start Camera
+
+                    </button>
+
+
+                    <button onclick="stopCamera()"
+                            class="camera-button stop">
+
+                        <span>■</span>
+                        Stop Camera
+
+                    </button>
+
+
+                    <div id="liveResult"
+                         class="live-result">
+
+                        <div class="live-empty">
+                            <span>✦</span>
+                            Detection results will appear here.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <canvas id="cameraCanvas" hidden></canvas>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- AI ASSISTANT -->
+        <!-- ================================================= -->
+
+        <section class="assistant-section" id="assistant">
+
+            <div class="assistant-top">
+
+                <div>
+
+                    <span class="section-tag">
+                        04 · CONVERSATIONAL AI
+                    </span>
+
+                    <h3>
+                        Your Agriculture Copilot
+                    </h3>
+
+                    <p>
+                        Ask questions naturally. Get intelligent,
+                        personalized farming guidance.
+                    </p>
+
+                </div>
+
+
+                <button onclick="clearChat()"
+                        class="clear-chat-button">
+
+                    ↻ New conversation
+
+                </button>
+
+            </div>
+
+
+            <div class="chat-window">
+
+                <div class="chat-header">
+
+                    <div class="ai-avatar">
+                        ✦
+                    </div>
+
+                    <div>
+                        <strong>
+                            AgriMind AI
+                        </strong>
+
+                        <span>
+                            <i></i>
+                            Online · Agriculture expert
+                        </span>
+                    </div>
+
+
+                    <div class="chat-language">
+
+                        <span>Language</span>
+
+                        <select id="voiceLanguage">
+
+                            <option value="en-IN">
+                                English
+                            </option>
+
+                            <option value="hi-IN">
+                                हिन्दी · Hindi
+                            </option>
+
+                            <option value="te-IN">
+                                తెలుగు · Telugu
+                            </option>
+
+                            <option value="ta-IN">
+                                தமிழ் · Tamil
+                            </option>
+
+                            <option value="kn-IN">
+                                ಕನ್ನಡ · Kannada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="chatBox"
+                     class="chat-box">
+
+                    <div class="message assistant-message">
+
+                        <div class="message-avatar">
+                            ✦
+                        </div>
+
+                        <div class="message-bubble">
+
+                            <strong>
+                                Hello! I'm AgriMind. 🌱
+                            </strong>
+
+                            <p>
+                                I'm your AI agriculture assistant.
+                                Tell me about your plant, upload a
+                                leaf image, or ask me anything about
+                                farming.
+                            </p>
+
+                            <div class="suggestions">
+
+                                <button onclick="useSuggestion(this)">
+                                    Why are my leaves turning yellow?
+                                </button>
+
+                                <button onclick="useSuggestion(this)">
+                                    How can I treat plant disease?
+                                </button>
+
+                                <button onclick="useSuggestion(this)">
+                                    How often should I water my plant?
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div id="voiceStatus"
+                     class="voice-status">
+
+                    <span class="voice-dot"></span>
+                    Ready to help
+                </div>
+
+
+                <div class="chat-input-container">
+
+                    <button id="micButton"
+                            class="mic-button"
+                            onclick="toggleVoice()"
+                            title="Voice input">
+
+                        🎙
+
+                    </button>
+
+
+                    <textarea id="messageInput"
+                              rows="1"
+                              placeholder="Ask AgriMind anything..."
+                              onkeydown="handleEnter(event)"></textarea>
+
+
+                    <button class="send-button"
+                            onclick="sendMessage()">
+
+                        ↑
+
+                    </button>
+
+                </div>
+
+
+                <div class="chat-disclaimer">
+
+                    AgriMind AI can make mistakes.
+                    Verify important agricultural decisions with
+                    local agricultural experts.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- FOOTER -->
+        <!-- ================================================= -->
+
+        <footer>
+
+            <div class="footer-brand">
+                <span>🌱</span>
+                AgriMind AI
+            </div>
+
+            <span>
+                Smart technology for smarter farming.
+            </span>
+
+            <span>
+                © 2026
+            </span>
+
+        </footer>
+
+    </main>
+
 </div>
 
-<div class="preview">
-<img id="previewImage">
-</div>
-
-<button class="detect-btn">
-🚀 Detect Disease
-</button>
-
-</form>
-
-{% if img_data %}
-<div class="preview">
-<img src="data:image/jpeg;base64,{{ img_data }}">
-</div>
-{% endif %}
-
-{% if result %}
-
-<div class="result-card">
-
-<h2 class="result-title">🌱 Detection Result</h2>
-
-<div style="text-align:center;">
-<span class="badge">{{ result }}</span>
-</div>
-
-<div class="grid">
-
-<div class="info-box">
-<h4>🎯 Confidence</h4>
-<p>{{ confidence }}%</p>
-</div>
-
-<div class="info-box">
-<h4>💧 Soil Moisture</h4>
-<p>{{ soil_moisture }}%</p>
-</div>
-
-<div class="info-box">
-<h4>🧪 Pesticide</h4>
-<p>{{ pesticide }}</p>
-</div>
-
-<div class="info-box">
-<h4>🌿 Home Remedy</h4>
-<p>{{ remedy_name }}</p>
-</div>
-
-<div class="info-box full">
-<h4>📖 Process</h4>
-<p>{{ remedy_process }}</p>
-</div>
-
-</div>
-
-</div>
-
-{% endif %}
-
-<div class="footer">
-Made with ❤️ for Farmers
-</div>
-
-</div>
 
 <script>
 
-function previewImage(event){
+/* =====================================================
+   IMAGE PREVIEW
+===================================================== */
 
-const file=event.target.files[0];
+function previewImage(event) {
 
-if(file){
+    const file = event.target.files[0];
 
-const reader=new FileReader();
+    if (!file) return;
 
-reader.onload=function(e){
+    const reader = new FileReader();
 
-document.getElementById("previewImage").src=e.target.result;
+    reader.onload = function(e) {
+
+        const preview =
+            document.getElementById("previewImage");
+
+        const wrapper =
+            document.getElementById("previewWrapper");
+
+        preview.src = e.target.result;
+
+        wrapper.classList.add("show");
+
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+function removePreview(event) {
+
+    event.preventDefault();
+
+    const input =
+        document.getElementById("imageInput");
+
+    const wrapper =
+        document.getElementById("previewWrapper");
+
+    input.value = "";
+
+    wrapper.classList.remove("show");
 
 }
 
-reader.readAsDataURL(file);
+
+/* =====================================================
+   CAMERA
+===================================================== */
+
+let cameraStream = null;
+let cameraTimer = null;
+let cameraBusy = false;
+
+
+async function startCamera() {
+
+    const video =
+        document.getElementById("cameraVideo");
+
+    const status =
+        document.getElementById("cameraStatus");
+
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+        status.textContent =
+            "Camera is not supported by this browser.";
+
+        return;
+    }
+
+
+    try {
+
+        cameraStream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video: {
+                    facingMode: {
+                        ideal: "environment"
+                    },
+
+                    width: {
+                        ideal: 1280
+                    },
+
+                    height: {
+                        ideal: 720
+                    }
+                },
+
+                audio: false
+
+            });
+
+
+        video.srcObject = cameraStream;
+
+
+        status.textContent =
+            "Camera active. AI is analyzing the plant...";
+
+
+        document
+            .querySelector(".camera-view")
+            .classList.add("active");
+
+
+        if (cameraTimer) {
+
+            clearInterval(cameraTimer);
+
+        }
+
+
+        cameraTimer =
+            setInterval(
+                captureAndDetect,
+                4000
+            );
+
+
+        await captureAndDetect();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+            "Camera access denied. Please allow camera permission.";
+
+    }
 
 }
+
+
+function stopCamera() {
+
+    if (cameraTimer) {
+
+        clearInterval(cameraTimer);
+
+        cameraTimer = null;
+
+    }
+
+
+    if (cameraStream) {
+
+        cameraStream
+            .getTracks()
+            .forEach(
+                track => track.stop()
+            );
+
+        cameraStream = null;
+
+    }
+
+
+    document
+        .getElementById("cameraVideo")
+        .srcObject = null;
+
+
+    document
+        .querySelector(".camera-view")
+        .classList.remove("active");
+
+
+    document
+        .getElementById("cameraStatus")
+        .textContent =
+        "Camera stopped. Start again when you're ready.";
+
+}
+
+
+async function captureAndDetect() {
+
+    if (!cameraStream || cameraBusy)
+        return;
+
+
+    const video =
+        document.getElementById("cameraVideo");
+
+    const canvas =
+        document.getElementById("cameraCanvas");
+
+
+    if (!video.videoWidth)
+        return;
+
+
+    cameraBusy = true;
+
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+
+    const context =
+        canvas.getContext("2d");
+
+
+    context.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    canvas.toBlob(
+
+        async function(blob) {
+
+            try {
+
+                const formData =
+                    new FormData();
+
+                formData.append(
+                    "image",
+                    blob,
+                    "camera-frame.jpg"
+                );
+
+
+                const response =
+                    await fetch(
+                        "/camera-detect",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (data.error)
+                    throw new Error(data.error);
+
+
+                showLiveResult(data);
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+            }
+
+            finally {
+
+                cameraBusy = false;
+
+            }
+
+        },
+
+        "image/jpeg",
+
+        0.80
+
+    );
+
+}
+
+
+function showLiveResult(data) {
+
+    const result =
+        document.getElementById("liveResult");
+
+
+    result.innerHTML = `
+
+        <div class="live-result-title">
+
+            <span class="result-live-dot"></span>
+
+            AI Detection
+
+        </div>
+
+        <h4>
+            ${escapeHtml(data.result)}
+        </h4>
+
+        <div class="live-metrics">
+
+            <div>
+                <span>Confidence</span>
+                <strong>${escapeHtml(data.confidence)}%</strong>
+            </div>
+
+            <div>
+                <span>Moisture</span>
+                <strong>${escapeHtml(data.soil_moisture)}%</strong>
+            </div>
+
+        </div>
+
+        <div class="live-treatment">
+
+            <span>Recommended</span>
+
+            <p>
+                ${escapeHtml(
+                    data.pesticide ||
+                    "No recommendation available."
+                )}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+async function sendMessage() {
+
+    const input =
+        document.getElementById("messageInput");
+
+    const message =
+        input.value.trim();
+
+
+    if (!message)
+        return;
+
+
+    addMessage(
+        message,
+        "user"
+    );
+
+
+    input.value = "";
+
+    input.style.height = "auto";
+
+
+    showTyping();
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/chat",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        removeTyping();
+
+
+        if (data.error) {
+
+            addMessage(
+                "I'm sorry, I couldn't process that request. " +
+                data.error,
+                "assistant"
+            );
+
+            return;
+
+        }
+
+
+        addMessage(
+            data.answer,
+            "assistant"
+        );
+
+
+        speakAnswer(
+            data.answer
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        removeTyping();
+
+        addMessage(
+            "I couldn't connect to the AI service. " +
+            "Please check your connection and try again.",
+            "assistant"
+        );
+
+    }
+
+}
+
+
+function addMessage(text, sender) {
+
+    const chatBox =
+        document.getElementById("chatBox");
+
+
+    const message =
+        document.createElement("div");
+
+
+    message.className =
+        sender === "user"
+            ? "message user-message"
+            : "message assistant-message";
+
+
+    const avatar =
+        sender === "user"
+            ? "You"
+            : "✦";
+
+
+    message.innerHTML = `
+
+        <div class="message-avatar">
+            ${avatar}
+        </div>
+
+        <div class="message-bubble">
+            ${formatMessage(text)}
+        </div>
+
+    `;
+
+
+    chatBox.appendChild(message);
+
+    scrollChat();
+
+}
+
+
+function formatMessage(text) {
+
+    return escapeHtml(String(text))
+        .replace(/\n/g, "<br>");
+
+}
+
+
+function showTyping() {
+
+    const chatBox =
+        document.getElementById("chatBox");
+
+
+    const typing =
+        document.createElement("div");
+
+
+    typing.id =
+        "typingIndicator";
+
+
+    typing.className =
+        "message assistant-message";
+
+
+    typing.innerHTML = `
+
+        <div class="message-avatar">
+            ✦
+        </div>
+
+        <div class="message-bubble typing">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+    `;
+
+
+    chatBox.appendChild(typing);
+
+    scrollChat();
+
+}
+
+
+function removeTyping() {
+
+    const typing =
+        document.getElementById(
+            "typingIndicator"
+        );
+
+
+    if (typing)
+        typing.remove();
+
+}
+
+
+function scrollChat() {
+
+    const chatBox =
+        document.getElementById("chatBox");
+
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
+
+}
+
+
+function useSuggestion(button) {
+
+    const input =
+        document.getElementById("messageInput");
+
+    input.value =
+        button.textContent.trim();
+
+    input.focus();
+
+    sendMessage();
+
+}
+
+
+/* =====================================================
+   CLEAR CHAT
+===================================================== */
+
+async function clearChat() {
+
+    try {
+
+        await fetch(
+            "/clear-chat",
+            {
+                method: "POST"
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+
+    document.getElementById(
+        "chatBox"
+    ).innerHTML = `
+
+        <div class="message assistant-message">
+
+            <div class="message-avatar">
+                ✦
+            </div>
+
+            <div class="message-bubble">
+
+                <strong>
+                    Fresh conversation started. 🌱
+                </strong>
+
+                <p>
+                    What would you like to know about
+                    your crops today?
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   ENTER TO SEND
+===================================================== */
+
+function handleEnter(event) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+}
+
+
+/* =====================================================
+   VOICE INPUT
+===================================================== */
+
+let recognition = null;
+let listening = false;
+
+
+function toggleVoice() {
+
+    if (listening)
+        stopVoice();
+
+    else
+        startVoice();
+
+}
+
+
+function startVoice() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    const status =
+        document.getElementById("voiceStatus");
+
+
+    if (!SpeechRecognition) {
+
+        status.innerHTML =
+            '<span class="voice-dot"></span>' +
+            'Voice recognition requires Google Chrome.';
+
+        return;
+
+    }
+
+
+    const language =
+        document.getElementById(
+            "voiceLanguage"
+        ).value;
+
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        language;
+
+    recognition.continuous =
+        false;
+
+    recognition.interimResults =
+        false;
+
+    recognition.maxAlternatives =
+        1;
+
+
+    recognition.onstart =
+        function() {
+
+            listening = true;
+
+
+            document
+                .getElementById("micButton")
+                .classList.add("recording");
+
+
+            document
+                .getElementById("micButton")
+                .textContent =
+                "■";
+
+
+            status.innerHTML =
+                '<span class="recording-dot"></span>' +
+                'Listening... Speak now';
+
+        };
+
+
+    recognition.onresult =
+        function(event) {
+
+            const transcript =
+                event.results[0][0].transcript;
+
+
+            document
+                .getElementById("messageInput")
+                .value =
+                transcript;
+
+
+            stopVoice();
+
+            sendMessage();
+
+        };
+
+
+    recognition.onerror =
+        function(event) {
+
+            console.error(event.error);
+
+            status.innerHTML =
+                '<span class="voice-dot"></span>' +
+                'Voice error: ' +
+                event.error;
+
+            stopVoice();
+
+        };
+
+
+    recognition.onend =
+        function() {
+
+            listening = false;
+
+            resetMic();
+
+        };
+
+
+    try {
+
+        recognition.start();
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+function stopVoice() {
+
+    if (recognition) {
+
+        try {
+
+            recognition.stop();
+
+        }
+
+        catch (error) {}
+
+    }
+
+
+    listening = false;
+
+    resetMic();
+
+}
+
+
+function resetMic() {
+
+    const button =
+        document.getElementById("micButton");
+
+
+    button.classList.remove(
+        "recording"
+    );
+
+
+    button.textContent =
+        "🎙";
+
+
+    document
+        .getElementById("voiceStatus")
+        .innerHTML =
+        '<span class="voice-dot"></span>Ready to help';
+
+}
+
+
+/* =====================================================
+   VOICE OUTPUT
+===================================================== */
+
+function speakAnswer(text) {
+
+    if (!("speechSynthesis" in window))
+        return;
+
+
+    const language =
+        document.getElementById(
+            "voiceLanguage"
+        ).value;
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+
+    speech.lang =
+        language;
+
+    speech.rate =
+        0.95;
+
+    speech.pitch =
+        1;
+
+    speech.volume =
+        1;
+
+
+    speech.onstart =
+        function() {
+
+            document
+                .getElementById(
+                    "voiceStatus"
+                )
+                .innerHTML =
+                '<span class="speaking-dot"></span>' +
+                'AI is speaking...';
+
+        };
+
+
+    speech.onend =
+        function() {
+
+            document
+                .getElementById(
+                    "voiceStatus"
+                )
+                .innerHTML =
+                '<span class="voice-dot"></span>' +
+                'Ready to help';
+
+        };
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function scrollToAssistant() {
+
+    document
+        .getElementById("assistant")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(
+            /[&<>"']/g,
+            function(character) {
+
+                return {
+
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+
+                }[character];
+
+            }
+        );
 
 }
 
