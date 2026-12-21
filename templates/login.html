@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | AgriMind</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07120d;color:#eaf4ed;font-family:'DM Sans',sans-serif;min-height:100vh;padding:24px}
+a{color:#75e69a;text-decoration:none}.wrap{max-width:1100px;margin:0 auto}.brand{font-size:25px;font-weight:800;margin:8px 0 28px}.brand span{color:#75e69a}
+.card{background:#102018;border:1px solid #254332;border-radius:18px;padding:28px;margin:18px 0;box-shadow:0 18px 50px #0004}
+.auth{max-width:440px;margin:7vh auto}.muted{color:#9bb3a2}.field{display:block;margin:16px 0}.field input{width:100%;padding:13px;border-radius:10px;border:1px solid #345340;background:#08150e;color:#fff;margin-top:7px}
+button,.btn{border:0;border-radius:10px;background:#75e69a;color:#092014;font-weight:800;padding:12px 17px;cursor:pointer;display:inline-block}.danger{background:#613333;color:#ffe1e1}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.flash{padding:12px;border-radius:9px;background:#422d2d;margin:12px 0}.success{background:#193d29}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid #294333;font-size:13px}th{color:#8fe8a9} .table-wrap{overflow:auto}.stat{flex:1;min-width:180px}.stat b{font-size:28px;display:block;color:#8fe8a9}.thumb{width:68px;height:55px;object-fit:cover;border-radius:8px}
+</style></head><body><main class="wrap"><div class="brand">🌱 Agri<span>Mind</span></div>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}
+{% block body %}<section class="card auth"><h1>Welcome back</h1><p class="muted">Sign in to your AgriMind account.</p><form method="post"><label class="field">Email<input type="email" name="email" required autocomplete="email"></label><label class="field">Password<input type="password" name="password" required autocomplete="current-password"></label><button type="submit">Login</button></form><p class="muted">New to AgriMind? <a href="{{ url_for('auth.signup') }}">Create an account</a></p></section>{% endblock %}</main></body></html>
