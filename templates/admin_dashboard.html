@@ -10,7 +10,7 @@ button,.btn{border:0;border-radius:10px;background:#75e69a;color:#092014;font-we
 .flash{padding:12px;border-radius:9px;background:#422d2d;margin:12px 0}.success{background:#193d29}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid #294333;font-size:13px}th{color:#8fe8a9} .table-wrap{overflow:auto}.stat{flex:1;min-width:180px}.stat b{font-size:28px;display:block;color:#8fe8a9}.thumb{width:68px;height:55px;object-fit:cover;border-radius:8px}
 </style></head><body><main class="wrap"><div class="brand">🌱 Agri<span>Mind</span></div>
 {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}
-{% block body %}<div class="row"><div><h1>Admin console</h1><p class="muted">AgriMind users, activity and plant detection records.</p></div><a class="btn" href="{{ url_for('auth.logout') }}">Logout</a></div><div class="row">
+{% block body %}<div class="row"><div><h1>Admin console</h1><p class="muted">AgriMind users, activity and plant detection records.</p><p id="passkey-register-status" class="muted" role="status"></p></div><div><button type="button" data-passkey-register>🔐 Set up fingerprint login</button> <a class="btn" href="{{ url_for('auth.logout') }}">Logout</a></div></div><div class="row">
 <section class="card stat"><span class="muted">Registered users</span><b>{{ total_users }}</b></section>
 <section class="card stat"><span class="muted">Active users</span><b>{{ active_users }}</b></section>
 <section class="card stat"><span class="muted">Inactive users</span><b>{{ inactive_users }}</b></section>
@@ -51,4 +51,4 @@ if (window.Chart) {
   }
 }
 </script>
-</main></body></html>
+<script src="{{ url_for('static', filename='passkeys.js') }}"></script></main></body></html>
