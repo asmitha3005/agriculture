@@ -162,6 +162,12 @@ def user_dashboard():
 
 @auth.route("/admin")
 def admin_dashboard():
+    from datetime import timedelta
+
+    today = datetime.now(timezone.utc).date()
+    chart_days = [today - timedelta(days=offset) for offset in range(6, -1, -1)]
+    first_day = chart_days[0].isoformat()
+
     with db() as con:
         users = con.execute(
             "SELECT id,name,email,role,active,created_at FROM users ORDER BY id DESC"
@@ -172,10 +178,56 @@ def admin_dashboard():
             FROM detections d JOIN users u ON u.id=d.user_id
             ORDER BY d.id DESC LIMIT 200
         """).fetchall()
+
         total_detections = con.execute("SELECT COUNT(*) FROM detections").fetchone()[0]
         total_users = con.execute("SELECT COUNT(*) FROM users WHERE role='user'").fetchone()[0]
-    return render_template("admin_dashboard.html", users=users, records=records,
-                           total_users=total_users, total_detections=total_detections)
+        active_users = con.execute(
+            "SELECT COUNT(*) FROM users WHERE role='user' AND active=1"
+        ).fetchone()[0]
+        inactive_users = con.execute(
+            "SELECT COUNT(*) FROM users WHERE role='user' AND active=0"
+        ).fetchone()[0]
+
+        detection_rows = con.execute("""
+            SELECT date(created_at) AS day, COUNT(*) AS total
+            FROM detections
+            WHERE date(created_at) >= ?
+            GROUP BY date(created_at)
+        """, (first_day,)).fetchall()
+        signup_rows = con.execute("""
+            SELECT date(created_at) AS day, COUNT(*) AS total
+            FROM users
+            WHERE role='user' AND date(created_at) >= ?
+            GROUP BY date(created_at)
+        """, (first_day,)).fetchall()
+        disease_rows = con.execute("""
+            SELECT result, COUNT(*) AS total
+            FROM detections
+            GROUP BY result
+            ORDER BY total DESC
+            LIMIT 8
+        """).fetchall()
+
+    detection_by_day = {row["day"]: row["total"] for row in detection_rows}
+    signups_by_day = {row["day"]: row["total"] for row in signup_rows}
+    chart_labels = [day.strftime("%d %b") for day in chart_days]
+    detection_counts = [detection_by_day.get(day.isoformat(), 0) for day in chart_days]
+    signup_counts = [signups_by_day.get(day.isoformat(), 0) for day in chart_days]
+
+    return render_template(
+        "admin_dashboard.html",
+        users=users,
+        records=records,
+        total_users=total_users,
+        total_detections=total_detections,
+        active_users=active_users,
+        inactive_users=inactive_users,
+        chart_labels=chart_labels,
+        detection_counts=detection_counts,
+        signup_counts=signup_counts,
+        disease_labels=[row["result"] for row in disease_rows],
+        disease_counts=[row["total"] for row in disease_rows],
+    )
 
 
 @auth.route("/admin/users/<int:user_id>/toggle", methods=["POST"])
