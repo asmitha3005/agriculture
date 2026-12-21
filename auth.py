@@ -59,10 +59,12 @@ def init_auth(app):
                      datetime.now(timezone.utc).isoformat())
                 )
     app.register_blueprint(auth)
+    from passkeys import init_passkeys
+    init_passkeys(app)
 
     @app.before_request
     def require_login():
-        allowed = {"static", "auth.login", "auth.signup", "auth.logout", "health"}
+        allowed = {"static", "auth.login", "auth.signup", "auth.logout", "health", "passkeys.login_options", "passkeys.login_verify"}
         if request.endpoint in allowed or request.endpoint is None:
             return None
         user_id = session.get("user_id")
