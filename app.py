@@ -15,10 +15,12 @@ import os
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get(
-    "FLASK_SECRET_KEY",
-    "smart-agriculture-development-key"
-)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY")
+if not app.secret_key:
+    raise RuntimeError("Set FLASK_SECRET_KEY in the deployment environment.")
+
+from auth import init_auth, record_detection
+init_auth(app)
 
 
 # =========================================================
@@ -245,7 +247,7 @@ def camera_detect():
         )
 
         session["detection"] = result
-
+        record_detection(session.get("user_id"), file.filename, image_bytes, result)
         return jsonify(
             result
         )
@@ -303,6 +305,7 @@ def home():
                 remedy_process = detection["remedy_process"]
 
                 session["detection"] = detection
+                record_detection(session.get("user_id"), file.filename, image_bytes, detection)
 
             except Exception as error:
 
